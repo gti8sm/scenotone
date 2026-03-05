@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.6.2] - 2026-03-05
+### Added
+- Souffleur audio: bouton pause/reprendre + préchargement de la prochaine réplique audio.
+
 ## [0.6.1] - 2026-03-05
 ### Added
 - Mapping des voix Polly par personnage (déterministe + override via setting JSON).

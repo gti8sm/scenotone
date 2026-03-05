@@ -44,6 +44,7 @@
                 <p class="stat-label">Contrôles</p>
                 <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:10px;">
                   <button class="btn btn-primary" type="button" id="btnNext">Suivant (Espace)</button>
+                  <button class="btn" type="button" id="btnPlayPause">Pause</button>
                   <button class="btn" type="button" id="btnRepeat">Répéter</button>
                 </div>
                 <p style="margin:10px 0 0; color:#6b7280; font-weight:700; line-height:1.5;">

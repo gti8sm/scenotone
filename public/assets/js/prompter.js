@@ -3,6 +3,7 @@
   if (!state) return;
 
   const btnNext = document.getElementById('btnNext');
+  const btnPlayPause = document.getElementById('btnPlayPause');
   const btnRepeat = document.getElementById('btnRepeat');
   const promptText = document.getElementById('promptText');
   const promptMeta = document.getElementById('promptMeta');
@@ -11,9 +12,14 @@
   const audio = new Audio();
   audio.preload = 'auto';
 
+  const preloadAudio = new Audio();
+  preloadAudio.preload = 'auto';
+
   let index = -1;
   let waitingForPlayer = false;
   let lastAudioUrl = '';
+  let isPaused = false;
+  let preloadedUrl = '';
 
   function setStatus(text, ok) {
     promptStatus.textContent = text;
@@ -68,12 +74,45 @@
     return voices[idx];
   }
 
-  async function playOtherLine(line) {
+  function audioUrlForLine(line) {
     const voice = getVoiceForCharacter(line.character_name);
-    const url = `${state.baseUrl}/audio/polly?play_id=${encodeURIComponent(state.playId)}&line_id=${encodeURIComponent(line.id)}&voice=${encodeURIComponent(voice)}`;
+    return `${state.baseUrl}/audio/polly?play_id=${encodeURIComponent(state.playId)}&line_id=${encodeURIComponent(line.id)}&voice=${encodeURIComponent(voice)}`;
+  }
+
+  function findNextOtherLineUrl(fromIndex) {
+    for (let i = fromIndex + 1; ; i++) {
+      const ln = lineAt(i);
+      if (!ln) return '';
+      if (!isPlayerLine(ln)) {
+        return audioUrlForLine(ln);
+      }
+    }
+  }
+
+  function preloadNextAudio(currentIndex) {
+    const url = findNextOtherLineUrl(currentIndex);
+    if (!url || url === preloadedUrl) {
+      return;
+    }
+
+    preloadedUrl = url;
+    preloadAudio.src = url;
+    try {
+      preloadAudio.load();
+    } catch (e) {
+    }
+  }
+
+  async function playOtherLine(line) {
+    const url = audioUrlForLine(line);
 
     lastAudioUrl = url;
-    audio.src = url;
+
+    if (preloadedUrl === url) {
+      audio.src = preloadAudio.src;
+    } else {
+      audio.src = url;
+    }
 
     setStatus('Lecture audio…', true);
     try {
@@ -108,7 +147,13 @@
     }
 
     waitingForPlayer = false;
+    isPaused = false;
+    if (btnPlayPause) {
+      btnPlayPause.textContent = 'Pause';
+    }
+
     await playOtherLine(line);
+    preloadNextAudio(index);
   }
 
   function repeat() {
@@ -119,6 +164,26 @@
     audio.play();
   }
 
+  function togglePlayPause() {
+    if (waitingForPlayer) {
+      return;
+    }
+
+    if (!lastAudioUrl) {
+      return;
+    }
+
+    if (audio.paused) {
+      isPaused = false;
+      if (btnPlayPause) btnPlayPause.textContent = 'Pause';
+      audio.play();
+    } else {
+      isPaused = true;
+      if (btnPlayPause) btnPlayPause.textContent = 'Reprendre';
+      audio.pause();
+    }
+  }
+
   btnNext?.addEventListener('click', () => {
     if (waitingForPlayer) {
       waitingForPlayer = false;
@@ -127,6 +192,7 @@
   });
 
   btnRepeat?.addEventListener('click', repeat);
+  btnPlayPause?.addEventListener('click', togglePlayPause);
 
   document.addEventListener('keydown', (e) => {
     if (e.code === 'Space') {
@@ -136,7 +202,7 @@
   });
 
   audio.addEventListener('ended', () => {
-    if (!waitingForPlayer) {
+    if (!waitingForPlayer && !isPaused) {
       advance();
     }
   });
