@@ -53,6 +53,9 @@
                 2) Stocker cette clé dans <strong>config/config.local.php</strong> (jamais dans Git).
               </p>
               <p style="margin:10px 0 0; color:#374151; font-weight:700; line-height:1.6;">
+                Pour Anthropic, définir aussi <strong>llm.provider = anthropic</strong> et un modèle Claude.
+              </p>
+              <p style="margin:10px 0 0; color:#374151; font-weight:700; line-height:1.6;">
                 3) Sélectionner <strong>LLM</strong> ici, puis relancer l'import d'un script.
               </p>
               <p style="margin:10px 0 0; color:#374151; font-weight:700; line-height:1.6;">

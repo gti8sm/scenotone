@@ -19,6 +19,7 @@ return [
         'api_key' => '',
         'model' => 'gpt-4o-mini',
         'endpoint' => 'https://api.openai.com/v1/chat/completions',
+        'anthropic_version' => '2023-06-01',
         'timeout_seconds' => 60,
     ],
     'aws' => [

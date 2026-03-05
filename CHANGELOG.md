@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.6.4] - 2026-03-05
+### Added
+- Support du provider LLM "Anthropic" (API Messages) pour transformer le texte extrait en JSON `{personnage, texte}`.
+
 ## [0.6.1] - 2026-03-05
 ### Added
 - Mapping des voix Polly par personnage (déterministe + override via setting JSON).

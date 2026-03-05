@@ -9,9 +9,6 @@ final class LlmClient
     public static function parseScriptToJson(string $text): array
     {
         $provider = (string)App::config('llm.provider', 'openai');
-        if ($provider !== 'openai') {
-            throw new \RuntimeException('LLM provider non supporté.');
-        }
 
         $apiKey = (string)App::config('llm.api_key', '');
         if ($apiKey === '') {
@@ -24,6 +21,25 @@ final class LlmClient
 
         $prompt = self::buildPrompt($text);
 
+        $content = match ($provider) {
+            'openai' => self::callOpenAi($endpoint, $apiKey, $model, $timeout, $prompt),
+            'anthropic' => self::callAnthropic($endpoint, $apiKey, $model, $timeout, $prompt),
+            default => throw new \RuntimeException('LLM provider non supporté.'),
+        };
+
+        $content = trim($content);
+        $content = self::extractJsonFromText($content);
+
+        $jsonLines = json_decode($content, true);
+        if (!is_array($jsonLines)) {
+            throw new \RuntimeException('Le LLM n\'a pas renvoyé un JSON valide.');
+        }
+
+        return self::validateLines($jsonLines);
+    }
+
+    private static function callOpenAi(string $endpoint, string $apiKey, string $model, int $timeout, string $prompt): string
+    {
         $payload = [
             'model' => $model,
             'temperature' => 0,
@@ -33,6 +49,63 @@ final class LlmClient
             ],
         ];
 
+        $response = self::postJson($endpoint, [
+            'Content-Type: application/json',
+            'Authorization: Bearer ' . $apiKey,
+        ], $payload, $timeout);
+
+        $data = json_decode($response, true);
+        if (!is_array($data)) {
+            throw new \RuntimeException('Réponse OpenAI invalide.');
+        }
+
+        $content = $data['choices'][0]['message']['content'] ?? null;
+        if (!is_string($content) || trim($content) === '') {
+            throw new \RuntimeException('Réponse OpenAI vide.');
+        }
+
+        return $content;
+    }
+
+    private static function callAnthropic(string $endpoint, string $apiKey, string $model, int $timeout, string $prompt): string
+    {
+        if ($endpoint === '') {
+            $endpoint = 'https://api.anthropic.com/v1/messages';
+        }
+
+        $anthropicVersion = (string)App::config('llm.anthropic_version', '2023-06-01');
+
+        $payload = [
+            'model' => $model,
+            'max_tokens' => 2048,
+            'temperature' => 0,
+            'system' => 'Tu es un extracteur strict de données.',
+            'messages' => [
+                ['role' => 'user', 'content' => $prompt],
+            ],
+        ];
+
+        $response = self::postJson($endpoint, [
+            'Content-Type: application/json',
+            'x-api-key: ' . $apiKey,
+            'anthropic-version: ' . $anthropicVersion,
+        ], $payload, $timeout);
+
+        $data = json_decode($response, true);
+        if (!is_array($data)) {
+            throw new \RuntimeException('Réponse Anthropic invalide.');
+        }
+
+        $content0 = $data['content'][0]['text'] ?? null;
+        if (!is_string($content0) || trim($content0) === '') {
+            throw new \RuntimeException('Réponse Anthropic vide.');
+        }
+
+        return $content0;
+    }
+
+    private static function postJson(string $endpoint, array $headers, array $payload, int $timeout): string
+    {
         $json = json_encode($payload);
         if (!is_string($json)) {
             throw new \RuntimeException('Erreur encodage JSON.');
@@ -46,10 +119,7 @@ final class LlmClient
         curl_setopt_array($ch, [
             CURLOPT_POST => true,
             CURLOPT_RETURNTRANSFER => true,
-            CURLOPT_HTTPHEADER => [
-                'Content-Type: application/json',
-                'Authorization: Bearer ' . $apiKey,
-            ],
+            CURLOPT_HTTPHEADER => $headers,
             CURLOPT_POSTFIELDS => $json,
             CURLOPT_TIMEOUT => $timeout,
         ]);
@@ -66,25 +136,7 @@ final class LlmClient
             throw new \RuntimeException('Erreur LLM HTTP ' . $httpCode . ': ' . self::truncate($response, 500));
         }
 
-        $data = json_decode($response, true);
-        if (!is_array($data)) {
-            throw new \RuntimeException('Réponse LLM invalide.');
-        }
-
-        $content = $data['choices'][0]['message']['content'] ?? null;
-        if (!is_string($content) || trim($content) === '') {
-            throw new \RuntimeException('Réponse LLM vide.');
-        }
-
-        $content = trim($content);
-        $content = self::extractJsonFromText($content);
-
-        $jsonLines = json_decode($content, true);
-        if (!is_array($jsonLines)) {
-            throw new \RuntimeException('Le LLM n\'a pas renvoyé un JSON valide.');
-        }
-
-        return self::validateLines($jsonLines);
+        return $response;
     }
 
     private static function buildPrompt(string $text): string
