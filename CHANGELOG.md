@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.4.0] - 2026-03-05
+### Added
+- Auth session (login/logout) et pages associées.
+- Espace admin: page Paramètres (choix moteur de parsing: stub/LLM/Textract).
+- Gestion des pièces: liste + page upload.
+- Upload PDF/DOCX (stockage) + extraction texte DOCX + parsing stub + insertion DB (plays/characters/lines).
+- Migration DB: table `settings`.
+
 ## [0.3.0] - 2026-03-05
 ### Added
 - Assistant d'installation (/install) : configuration DB, titre du site, création admin, verrouillage.

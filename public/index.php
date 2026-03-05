@@ -51,6 +51,17 @@ if ($requestPath === '') {
 
 $router = new Router();
 $router->get('/', [App\Controllers\HomeController::class, 'index']);
+$router->get('/login', [App\Controllers\AuthController::class, 'loginForm']);
+$router->post('/login', [App\Controllers\AuthController::class, 'login']);
+$router->get('/logout', [App\Controllers\AuthController::class, 'logout']);
+
+$router->get('/admin/settings', [App\Controllers\AdminSettingsController::class, 'index']);
+$router->post('/admin/settings', [App\Controllers\AdminSettingsController::class, 'save']);
+
+$router->get('/plays', [App\Controllers\PlayController::class, 'index']);
+$router->get('/plays/upload', [App\Controllers\PlayController::class, 'uploadForm']);
+$router->post('/plays/upload', [App\Controllers\PlayController::class, 'upload']);
+
 $router->get('/install', [App\Controllers\InstallController::class, 'index']);
 $router->post('/install', [App\Controllers\InstallController::class, 'run']);
 $router->get('/migrate', [App\Controllers\MigrationController::class, 'run']);

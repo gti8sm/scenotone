@@ -12,6 +12,8 @@
 - Upload sécurisé PDF/DOCX (stockage `storage/uploads`).
 - Extraction + parsing vers JSON (AWS Textract ou LLM) puis insertion DB.
 - Sélection du personnage (rôle) par pièce.
+- Admin: page Paramètres (moteur parsing, clés API, etc.).
+- Reste à faire: support PDF réel + intégration LLM/Textract.
 
 ## Étape 4
 - Mode entraînement "Texte à trous" + tolérance (similarité/Levenshtein en JS).
