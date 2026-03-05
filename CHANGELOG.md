@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.6.0] - 2026-03-05
+### Added
+- Mode "Souffleur audio" : enchaînement des répliques (Polly pour les autres personnages), pause sur le joueur, bouton Suivant + barre espace.
+- Endpoint audio Polly avec cache disque (`storage/cache/polly`).
+
 ## [0.5.0] - 2026-03-05
 ### Added
 - Mode entraînement "Texte à trous" (sélection pièce/personnage, validation JS avec similarité/Levenshtein ~80%).

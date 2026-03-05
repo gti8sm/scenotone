@@ -71,6 +71,25 @@
               </p>
             </div>
           </div>
+
+          <div class="section">
+            <div class="stat">
+              <p class="stat-label">Aide — configurer AWS Polly (Souffleur audio)</p>
+              <p style="margin:10px 0 0; color:#374151; font-weight:700; line-height:1.6;">
+                Le mode <strong>Souffleur audio</strong> utilise Polly pour lire les répliques des autres personnages.
+                Sur cPanel, il faut :
+              </p>
+              <p style="margin:10px 0 0; color:#374151; font-weight:700; line-height:1.6;">
+                1) Installer les dépendances Composer (dossier <strong>vendor/</strong>) incluant <strong>aws/aws-sdk-php</strong>.
+              </p>
+              <p style="margin:10px 0 0; color:#374151; font-weight:700; line-height:1.6;">
+                2) Renseigner dans <strong>config/config.local.php</strong> : région + clés AWS + activer Polly.
+              </p>
+              <p style="margin:10px 0 0; color:#374151; font-weight:700; line-height:1.6;">
+                3) L'audio est mis en cache dans <strong>storage/cache/polly</strong> pour éviter de régénérer.
+              </p>
+            </div>
+          </div>
         </div>
       </section>
     </div>
