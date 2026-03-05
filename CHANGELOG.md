@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.4.2] - 2026-03-05
+### Added
+- Support du moteur de parsing LLM côté backend (appel API via cURL) quand l'option LLM est sélectionnée dans les Paramètres.
+
 ## [0.4.1] - 2026-03-05
 ### Added
 - Aide à la configuration (Admin > Paramètres) pour préparer l'intégration LLM/Textract.
