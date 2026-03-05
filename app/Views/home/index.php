@@ -42,10 +42,14 @@
 
           <div class="section">
             <nav class="nav" aria-label="Navigation">
-              <a class="btn btn-primary" href="#">Aperçu</a>
-              <a class="btn" href="#">Scènes</a>
+              <a class="btn btn-primary" href="<?= htmlspecialchars(($baseUrl ?? '') . '/plays', ENT_QUOTES, 'UTF-8') ?>">Mes pièces</a>
+              <a class="btn" href="<?= htmlspecialchars(($baseUrl ?? '') . '/plays/upload', ENT_QUOTES, 'UTF-8') ?>">Uploader</a>
               <a class="btn" href="#">Entraînement</a>
-              <a class="btn" href="#">Souffleur audio</a>
+              <?php if (!empty($isAdmin)) : ?>
+                <a class="btn" href="<?= htmlspecialchars(($baseUrl ?? '') . '/admin/settings', ENT_QUOTES, 'UTF-8') ?>">Paramètres</a>
+              <?php else : ?>
+                <a class="btn" href="<?= htmlspecialchars(($baseUrl ?? '') . '/logout', ENT_QUOTES, 'UTF-8') ?>">Déconnexion</a>
+              <?php endif; ?>
             </nav>
           </div>
         </div>
