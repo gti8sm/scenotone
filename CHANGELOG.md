@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.4.1] - 2026-03-05
+### Added
+- Aide à la configuration (Admin > Paramètres) pour préparer l'intégration LLM/Textract.
+
 ## [0.4.0] - 2026-03-05
 ### Added
 - Auth session (login/logout) et pages associées.

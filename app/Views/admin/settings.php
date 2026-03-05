@@ -35,6 +35,42 @@
               <button class="btn btn-primary" type="submit" style="width:100%;">Enregistrer</button>
             </div>
           </form>
+
+          <div class="section">
+            <div class="stat">
+              <p class="stat-label">Aide — configurer un moteur LLM (OpenAI / Anthropic)</p>
+              <p style="margin:10px 0 0; color:#374151; font-weight:700; line-height:1.6;">
+                L'option <strong>LLM</strong> servira à envoyer le texte extrait du script vers un modèle, avec un prompt strict, pour recevoir un JSON du type
+                <strong>[{ personnage, texte }]</strong>.
+              </p>
+              <p style="margin:10px 0 0; color:#374151; font-weight:700; line-height:1.6;">
+                Pour l'hébergement cPanel, la bonne pratique est :
+              </p>
+              <p style="margin:10px 0 0; color:#374151; font-weight:700; line-height:1.6;">
+                1) Créer une clé API chez le fournisseur (OpenAI/Anthropic).
+              </p>
+              <p style="margin:10px 0 0; color:#374151; font-weight:700; line-height:1.6;">
+                2) Stocker cette clé dans <strong>config/config.local.php</strong> (jamais dans Git).
+              </p>
+              <p style="margin:10px 0 0; color:#374151; font-weight:700; line-height:1.6;">
+                3) Sélectionner <strong>LLM</strong> ici, puis relancer l'import d'un script.
+              </p>
+              <p style="margin:10px 0 0; color:#374151; font-weight:700; line-height:1.6;">
+                À intégrer ensuite :
+                endpoint HTTP (cURL) vers l'API, gestion des erreurs/quotas, et (optionnel) un mode “dry-run” pour valider le JSON avant insertion DB.
+              </p>
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="stat">
+              <p class="stat-label">Aide — configurer AWS Textract (PDF)</p>
+              <p style="margin:10px 0 0; color:#374151; font-weight:700; line-height:1.6;">
+                L'option <strong>Textract</strong> sera utilisée pour extraire le texte des PDF (notamment scannés).
+                Il faudra fournir dans <strong>config/config.local.php</strong> : région, access key, secret key (ou un mécanisme IAM équivalent).
+              </p>
+            </div>
+          </div>
         </div>
       </section>
     </div>
