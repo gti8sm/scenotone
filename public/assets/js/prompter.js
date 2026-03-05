@@ -28,8 +28,44 @@
     return Number(line.character_id) === Number(state.characterId);
   }
 
+  function normalizeKey(s) {
+    return (s || '')
+      .toString()
+      .trim()
+      .toLowerCase();
+  }
+
+  function hashString(s) {
+    const str = normalizeKey(s);
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return (h >>> 0);
+  }
+
   function getVoiceForCharacter(name) {
-    return 'Lea';
+    const map = state.voiceMap || {};
+    const key = normalizeKey(name);
+    if (key && map[key]) {
+      return map[key];
+    }
+
+    const voices = [
+      'Lea',
+      'Celine',
+      'Mathieu',
+      'Remi',
+      'Chantal'
+    ];
+
+    if (!key) {
+      return voices[0];
+    }
+
+    const idx = hashString(key) % voices.length;
+    return voices[idx];
   }
 
   async function playOtherLine(line) {

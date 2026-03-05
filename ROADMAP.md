@@ -21,4 +21,4 @@
 
 ## Étape 5
 - Mode "Souffleur audio" (AWS Polly): lecture des autres personnages, pause automatique sur le joueur, bouton "Suivant" + barre espace.
-- Reste à faire: mapping voix par personnage + pré-chargement audio + commandes mobile.
+- Reste à faire: pré-chargement audio + commandes mobile.

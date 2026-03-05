@@ -64,7 +64,7 @@ final class AudioController
         }
 
         $cacheDir = dirname(__DIR__, 2) . '/storage/cache/polly';
-        $key = PollyService::cacheKey($voice, $text);
+        $key = PollyService::cacheKey($text, $voice);
         $file = $cacheDir . '/' . $key . '.mp3';
 
         if (!is_file($file)) {

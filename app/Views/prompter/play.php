@@ -10,7 +10,8 @@
       baseUrl: <?= json_encode((string)($baseUrl ?? '')) ?>,
       playId: <?= (int)($playId ?? 0) ?>,
       characterId: <?= (int)($characterId ?? 0) ?>,
-      lines: <?= json_encode($lines ?? [], JSON_UNESCAPED_UNICODE) ?>
+      lines: <?= json_encode($lines ?? [], JSON_UNESCAPED_UNICODE) ?>,
+      voiceMap: <?= json_encode($voiceMap ?? (object)[], JSON_UNESCAPED_UNICODE) ?>
     };
   </script>
   <script defer src="<?= htmlspecialchars(($baseUrl ?? '') . '/assets/js/prompter.js', ENT_QUOTES, 'UTF-8') ?>"></script>
