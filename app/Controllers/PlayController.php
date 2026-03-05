@@ -8,6 +8,7 @@ use App\Core\App;
 use App\Core\Auth;
 use App\Core\Controller;
 use App\Core\Database;
+use App\Core\LlmClient;
 use App\Core\Settings;
 use PDO;
 
@@ -125,10 +126,6 @@ final class PlayController extends Controller
         $pdo = Database::getInstance((array)App::config('', []))->pdo();
         $engine = Settings::get($pdo, 'script_parser_engine', 'stub');
 
-        if ($engine !== 'stub') {
-            $engine = 'stub';
-        }
-
         if ($text === '') {
             $this->view('plays/upload', [
                 'title' => 'Upload script',
@@ -138,7 +135,20 @@ final class PlayController extends Controller
             return;
         }
 
-        $lines = $this->parseStub($text);
+        try {
+            if ($engine === 'llm') {
+                $lines = LlmClient::parseScriptToJson($text);
+            } else {
+                $lines = $this->parseStub($text);
+            }
+        } catch (\Throwable $e) {
+            $this->view('plays/upload', [
+                'title' => 'Upload script',
+                'baseUrl' => App::baseUrl(),
+                'errors' => ['Erreur parsing: ' . $e->getMessage()],
+            ]);
+            return;
+        }
 
         $pdo->beginTransaction();
         try {
