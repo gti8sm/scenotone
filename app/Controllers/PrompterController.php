@@ -8,6 +8,7 @@ use App\Core\App;
 use App\Core\Auth;
 use App\Core\Controller;
 use App\Core\Database;
+use App\Core\Settings;
 use PDO;
 
 final class PrompterController extends Controller
@@ -97,6 +98,17 @@ final class PrompterController extends Controller
         $stmt->execute(['pid' => $playId]);
         $lines = $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
 
+        $voiceMap = [];
+        try {
+            $raw = Settings::get($pdo, 'polly_voice_map', '{}');
+            $decoded = json_decode((string)$raw, true);
+            if (is_array($decoded)) {
+                $voiceMap = $decoded;
+            }
+        } catch (\Throwable $e) {
+            $voiceMap = [];
+        }
+
         $this->view('prompter/play', [
             'title' => 'Souffleur audio',
             'baseUrl' => App::baseUrl(),
@@ -105,6 +117,7 @@ final class PrompterController extends Controller
             'characterId' => $characterId,
             'characterName' => (string)($character['name'] ?? ''),
             'lines' => $lines,
+            'voiceMap' => $voiceMap,
         ]);
     }
 }

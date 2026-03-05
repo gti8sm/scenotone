@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.6.1] - 2026-03-05
+### Added
+- Mapping des voix Polly par personnage (déterministe + override via setting JSON).
+### Fixed
+- Cache audio Polly: clé de cache basée sur (texte + voice).
+
 ## [0.6.0] - 2026-03-05
 ### Added
 - Mode "Souffleur audio" : enchaînement des répliques (Polly pour les autres personnages), pause sur le joueur, bouton Suivant + barre espace.
