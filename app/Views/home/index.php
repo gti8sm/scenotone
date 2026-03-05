@@ -44,7 +44,7 @@
             <nav class="nav" aria-label="Navigation">
               <a class="btn btn-primary" href="<?= htmlspecialchars(($baseUrl ?? '') . '/plays', ENT_QUOTES, 'UTF-8') ?>">Mes pièces</a>
               <a class="btn" href="<?= htmlspecialchars(($baseUrl ?? '') . '/plays/upload', ENT_QUOTES, 'UTF-8') ?>">Uploader</a>
-              <a class="btn" href="#">Entraînement</a>
+              <a class="btn" href="<?= htmlspecialchars(($baseUrl ?? '') . '/training/select', ENT_QUOTES, 'UTF-8') ?>">Entraînement</a>
               <?php if (!empty($isAdmin)) : ?>
                 <a class="btn" href="<?= htmlspecialchars(($baseUrl ?? '') . '/admin/settings', ENT_QUOTES, 'UTF-8') ?>">Paramètres</a>
               <?php else : ?>

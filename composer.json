@@ -1,0 +1,16 @@
+{
+  "name": "gti8sm/scenotone",
+  "description": "Scenotone",
+  "type": "project",
+  "require": {
+    "php": ">=8.0",
+    "ext-curl": "*",
+    "ext-zip": "*",
+    "smalot/pdfparser": "^2.11"
+  },
+  "autoload": {
+    "psr-4": {
+      "App\\": "app/"
+    }
+  }
+}

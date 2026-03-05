@@ -7,6 +7,11 @@ use App\Core\Router;
 
 session_start();
 
+$composerAutoload = dirname(__DIR__) . '/vendor/autoload.php';
+if (is_file($composerAutoload)) {
+    require $composerAutoload;
+}
+
 spl_autoload_register(static function (string $class): void {
     $prefix = 'App\\';
     if (strncmp($class, $prefix, strlen($prefix)) !== 0) {
@@ -61,6 +66,9 @@ $router->post('/admin/settings', [App\Controllers\AdminSettingsController::class
 $router->get('/plays', [App\Controllers\PlayController::class, 'index']);
 $router->get('/plays/upload', [App\Controllers\PlayController::class, 'uploadForm']);
 $router->post('/plays/upload', [App\Controllers\PlayController::class, 'upload']);
+
+$router->get('/training/select', [App\Controllers\TrainingController::class, 'select']);
+$router->get('/training/play', [App\Controllers\TrainingController::class, 'play']);
 
 $router->get('/install', [App\Controllers\InstallController::class, 'index']);
 $router->post('/install', [App\Controllers\InstallController::class, 'run']);
