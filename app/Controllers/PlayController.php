@@ -9,6 +9,7 @@ use App\Core\Auth;
 use App\Core\Controller;
 use App\Core\Database;
 use App\Core\LlmClient;
+use App\Core\PdfExtractor;
 use App\Core\Settings;
 use PDO;
 
@@ -120,7 +121,16 @@ final class PlayController extends Controller
         }
 
         if ($ext === 'pdf') {
-            $text = '';
+            try {
+                $text = PdfExtractor::extractText($target);
+            } catch (\Throwable $e) {
+                $this->view('plays/upload', [
+                    'title' => 'Upload script',
+                    'baseUrl' => App::baseUrl(),
+                    'errors' => ['Erreur extraction PDF: ' . $e->getMessage()],
+                ]);
+                return;
+            }
         }
 
         $pdo = Database::getInstance((array)App::config('', []))->pdo();

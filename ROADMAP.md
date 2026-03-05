@@ -13,7 +13,7 @@
 - Extraction + parsing vers JSON (AWS Textract ou LLM) puis insertion DB.
 - Sélection du personnage (rôle) par pièce.
 - Admin: page Paramètres (moteur parsing, clés API, etc.).
-- Reste à faire: support PDF réel + intégration Textract + support multi-fournisseurs LLM.
+- Reste à faire: OCR PDF scannés (Textract) + support multi-fournisseurs LLM.
 
 ## Étape 4
 - Mode entraînement "Texte à trous" + tolérance (similarité/Levenshtein en JS).
