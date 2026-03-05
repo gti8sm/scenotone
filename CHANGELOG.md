@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.5.0] - 2026-03-05
+### Added
+- Mode entraînement "Texte à trous" (sélection pièce/personnage, validation JS avec similarité/Levenshtein ~80%).
+
 ## [0.4.3] - 2026-03-05
 ### Added
 - Extraction texte PDF via `smalot/pdfparser` (Composer) pour permettre l'import PDF.

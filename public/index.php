@@ -67,6 +67,9 @@ $router->get('/plays', [App\Controllers\PlayController::class, 'index']);
 $router->get('/plays/upload', [App\Controllers\PlayController::class, 'uploadForm']);
 $router->post('/plays/upload', [App\Controllers\PlayController::class, 'upload']);
 
+$router->get('/training/select', [App\Controllers\TrainingController::class, 'select']);
+$router->get('/training/play', [App\Controllers\TrainingController::class, 'play']);
+
 $router->get('/install', [App\Controllers\InstallController::class, 'index']);
 $router->post('/install', [App\Controllers\InstallController::class, 'run']);
 $router->get('/migrate', [App\Controllers\MigrationController::class, 'run']);

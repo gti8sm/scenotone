@@ -17,6 +17,7 @@
 
 ## Étape 4
 - Mode entraînement "Texte à trous" + tolérance (similarité/Levenshtein en JS).
+- Reste à faire: améliorer UX (progression, score global, navigation scène/acte) + persistance des résultats.
 
 ## Étape 5
 - Mode "Souffleur audio" (AWS Polly): lecture des autres personnages, pause automatique sur le joueur, bouton "Suivant" + barre espace.
