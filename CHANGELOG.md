@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.3.0] - 2026-03-05
+### Added
+- Assistant d'installation (/install) : configuration DB, titre du site, création admin, verrouillage.
+- Système de migrations DB : dossier `database/migrations` + endpoint `/migrate` protégé par token.
+- Compatibilité déploiement en sous-dossier (base URL pour liens/assets).
+
 ## [0.2.0] - 2026-03-05
 ### Added
 - UI scaffold (CSS vanilla) : fond dégradé bleu/violet, cards blanches arrondies, grille de stats et navigation.

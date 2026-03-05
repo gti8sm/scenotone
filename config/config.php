@@ -11,4 +11,10 @@ return [
         'pass' => '',
         'charset' => 'utf8mb4',
     ],
+    'app' => [
+        'site_title' => 'Scènotone',
+    ],
+    'maintenance' => [
+        'migration_token' => '',
+    ],
 ];

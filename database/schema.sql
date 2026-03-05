@@ -5,6 +5,7 @@ CREATE TABLE users (
   nom VARCHAR(120) NOT NULL,
   email VARCHAR(190) NOT NULL,
   password VARCHAR(255) NOT NULL,
+  is_admin TINYINT(1) NOT NULL DEFAULT 0,
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (id),
   UNIQUE KEY uq_users_email (email)

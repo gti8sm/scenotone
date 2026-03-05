@@ -1,5 +1,8 @@
 # Roadmap
 
+## Prérequis (déploiement)
+- Assistant d'installation + migrations DB (fait).
+
 ## Prochaine version (Étape 2)
 - UI/UX: fond dégradé bleu/violet, cards blanches arrondies, responsive mobile-first.
 - Layout: header central, grille de statistiques, navigation en onglets/boutons.

@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Core\App;
 use App\Core\Router;
 
 session_start();
@@ -22,8 +23,41 @@ spl_autoload_register(static function (string $class): void {
 });
 
 $config = require dirname(__DIR__) . '/config/config.php';
+$localConfigFile = dirname(__DIR__) . '/config/config.local.php';
+if (is_file($localConfigFile)) {
+    $localConfig = require $localConfigFile;
+    if (is_array($localConfig)) {
+        $config = array_replace_recursive($config, $localConfig);
+    }
+}
+
+$scriptName = (string)($_SERVER['SCRIPT_NAME'] ?? '');
+$baseUrl = rtrim(str_replace('\\', '/', dirname($scriptName)), '/');
+if ($baseUrl === '/' || $baseUrl === '.') {
+    $baseUrl = '';
+}
+
+App::setConfig($config);
+App::setBaseUrl($baseUrl);
+
+$isInstalled = is_file(dirname(__DIR__) . '/storage/installed.lock') || is_file($localConfigFile);
+$requestPath = (string)(parse_url((string)($_SERVER['REQUEST_URI'] ?? '/'), PHP_URL_PATH) ?: '/');
+if ($baseUrl !== '' && str_starts_with($requestPath, $baseUrl . '/')) {
+    $requestPath = substr($requestPath, strlen($baseUrl));
+}
+if ($requestPath === '') {
+    $requestPath = '/';
+}
 
 $router = new Router();
 $router->get('/', [App\Controllers\HomeController::class, 'index']);
+$router->get('/install', [App\Controllers\InstallController::class, 'index']);
+$router->post('/install', [App\Controllers\InstallController::class, 'run']);
+$router->get('/migrate', [App\Controllers\MigrationController::class, 'run']);
 
-$router->dispatch($_SERVER['REQUEST_METHOD'] ?? 'GET', $_SERVER['REQUEST_URI'] ?? '/');
+if (!$isInstalled && $requestPath !== '/install') {
+    header('Location: ' . App::baseUrl('/install'));
+    return;
+}
+
+$router->dispatch($_SERVER['REQUEST_METHOD'] ?? 'GET', $requestPath);
