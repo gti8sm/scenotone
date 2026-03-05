@@ -2,6 +2,7 @@
 
 ## Prérequis (déploiement)
 - Assistant d'installation + migrations DB (fait).
+- Documentation cPanel (fait).
 
 ## Prochaine version (Étape 2)
 - UI/UX: fond dégradé bleu/violet, cards blanches arrondies, responsive mobile-first.

@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.6.3] - 2026-03-05
+### Added
+- Documentation: guide de déploiement cPanel dans `README.md`.
+
 ## [0.6.1] - 2026-03-05
 ### Added
 - Mapping des voix Polly par personnage (déterministe + override via setting JSON).
