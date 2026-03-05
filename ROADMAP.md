@@ -3,6 +3,7 @@
 ## Prochaine version (Étape 2)
 - UI/UX: fond dégradé bleu/violet, cards blanches arrondies, responsive mobile-first.
 - Layout: header central, grille de statistiques, navigation en onglets/boutons.
+- Reste à faire: écrans réels (Aperçu/Scènes/Entraînement/Souffleur) + intégration données dynamiques.
 
 ## Étape 3
 - Upload sécurisé PDF/DOCX (stockage `storage/uploads`).
